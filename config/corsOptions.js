@@ -4,7 +4,9 @@ const allowedOrigins = [
 ];
 
 if (process.env.FRONTEND_URL) {
-  const urls = process.env.FRONTEND_URL.split(',').map((u) => u.trim()).filter(Boolean);
+  const urls = process.env.FRONTEND_URL.split(',')
+    .map((u) => u.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
   urls.forEach((u) => {
     if (!allowedOrigins.includes(u)) allowedOrigins.push(u);
   });
